@@ -1,0 +1,9 @@
+type = "about"
+title = "About"
+
+# The text of the home page lives in bio.md.
+[[sections]]
+id = "about"
+type = "markdown"
+source = "bio.md"
+title = "About"

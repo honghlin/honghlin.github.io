@@ -1,0 +1,42 @@
+[site]
+title = "Honghao Lin"
+description = "Honghao Lin is a Research Scientist at Google Research working on AI reasoning and algorithms for massive data."
+favicon = "/favicon.svg"
+# Optional. Leave it out and the footer shows the date of the last deployment.
+# last_updated = "December 17, 2026"
+
+# Kept from the old site so the Google Search Console setting carries over.
+google_site_verification = "google2b63d6751cda4a67.html"
+
+[author]
+name = "Honghao Lin"
+title = "Research Scientist"
+institution = "Google Research"
+avatar = "/avatar.jpg"
+
+[social]
+# Icons under the photo. Delete a line to hide its icon.
+# Also available: linkedin, github, orcid, location.
+email = "honghaol3010@gmail.com"
+google_scholar = "https://scholar.google.com/citations?user=1RQ0geoAAAAJ"
+
+[features]
+enable_likes = false
+enable_one_page_mode = false
+
+[i18n]
+enabled = false
+locales = ["en"]
+default_locale = "en"
+
+[[navigation]]
+title = "About"
+type = "page"
+target = "about"
+href = "/"
+
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"

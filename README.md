@@ -1,31 +1,68 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# honghlin.github.io
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+Source of [honghlin.github.io](https://honghlin.github.io/), the homepage of Honghao Lin.
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+Every push to `master` is built and published automatically by GitHub Actions
+(about one to two minutes). Nothing needs to be installed locally.
 
-# Instructions
+## Everyday edits
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+| To change | Edit |
+| --- | --- |
+| Papers and manuscripts | `content/publications.toml` |
+| Text of the home page | `content/bio.md` |
+| Name, title, photo, email, icons, menu | `content/config.toml` |
+| Photo | `public/avatar.jpg` |
+| PDFs and other downloads | `public/files/` (served at `/files/...`) |
 
-See more info at https://academicpages.github.io/
+Then commit and push (for example with GitHub Desktop).
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+### Adding a paper
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+Copy a block in `content/publications.toml` and edit it. Entries are shown in
+the order they appear in the file.
 
-# Changelog -- bugfixes and enhancements
+```toml
+[[papers]]
+title = 'A Title with Math $\ell_p$'
+authors = "First Author, Honghao Lin, Last Author"
+venue = "STOC 2027"
+year = 2027
+link = "https://arxiv.org/abs/0000.00000"   # optional
+award = "Best Paper Award"                  # optional
+```
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
+- Write titles in `'single quotes'` so LaTeX backslashes need no escaping.
+- Add `alphabetical = false` when the authors are in contribution order; the
+  page then marks the author list with `*`.
 
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+### Manuscripts
+
+`[[manuscripts]]` blocks work the same way, with `label` (default "Preprint")
+and `date = "YYYY-MM"` instead of `venue` and `year`. Only the first
+`manuscripts_shown` entries are visible until a visitor clicks "Show all".
+
+When a manuscript is accepted, move its block under the published papers,
+rename `[[manuscripts]]` to `[[papers]]`, and replace `label`/`date` with
+`venue` and `year`.
+
+## If a push does not show up
+
+Open the repository's **Actions** tab. A red run means the build stopped, and
+the previous version of the site stays online. The usual cause is a typo in
+`content/publications.toml` (a missing quote, or LaTeX that cannot be typeset);
+the log names the entry.
+
+## Previewing locally (optional)
+
+Requires Node.js 22 or newer.
+
+```
+npm install
+npm run dev
+```
+
+## Credits
+
+Built on [PRISM](https://github.com/xyjoey/PRISM) by Jiale Liu (MIT License,
+see `LICENSE`), with a custom publications page.
