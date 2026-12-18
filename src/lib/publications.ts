@@ -25,8 +25,9 @@ export interface RawPublicationsFile {
   title?: string;
   /** Line shown under the page heading. */
   note?: string;
-  me?: string;
   manuscripts_shown?: number;
+  /** Acronym -> full name, used to spell out venues such as "STOC 2026". */
+  venue_names?: Record<string, string>;
   manuscripts?: RawEntry[];
   papers?: RawEntry[];
 }
@@ -93,6 +94,31 @@ function formatDate(date: string): string {
   return month ? `${month} ${match[1]}` : date.trim();
 }
 
+/** ["A", "B", "C"] -> "A, B, and C" */
+function joinAuthors(names: string[]): string {
+  if (names.length <= 2) return names.join(' and ');
+  return `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
+}
+
+/**
+ * The line under the authors of a published paper.
+ *   "STOC 2026" (acronym listed in venue_names) -> "In the ACM Symposium on Theory of Computing (STOC 2026)."
+ *   "XYZ 2030"  (acronym not listed)            -> "In XYZ 2030."
+ *   "Some Workshop at NeurIPS 2024"             -> "In the Some Workshop at NeurIPS 2024."
+ *   "To appear in ..." / "In ..."               -> used as written
+ */
+function venueSentence(venue: string, venueNames: Record<string, string>): string {
+  const text = venue.trim().replace(/\.$/, '');
+  if (/^(In|To appear in) /.test(text)) return `${text}.`;
+
+  const match = /^(\S+) (\d{4})$/.exec(text);
+  if (match) {
+    const fullName = venueNames[match[1]];
+    return fullName ? `In the ${fullName} (${match[1]} ${match[2]}).` : `In ${text}.`;
+  }
+  return `In the ${text}.`;
+}
+
 function requireField<T>(value: T | undefined, field: string, where: string): T {
   if (value === undefined || value === null || value === '') {
     throw new Error(`publications.toml: ${where} is missing "${field}"`);
@@ -100,20 +126,26 @@ function requireField<T>(value: T | undefined, field: string, where: string): T 
   return value;
 }
 
-function buildEntry(raw: RawEntry, kind: 'manuscript' | 'paper', index: number): PublicationEntry {
+function buildEntry(
+  raw: RawEntry,
+  kind: 'manuscript' | 'paper',
+  index: number,
+  venueNames: Record<string, string>
+): PublicationEntry {
   const where = raw.title ? `"${raw.title}"` : `${kind} #${index + 1}`;
   const title = requireField(raw.title, 'title', where);
   const authors = requireField(raw.authors, 'authors', where)
     .split(',')
     .map((name) => name.trim())
     .filter(Boolean);
+  const authorsLine = `${joinAuthors(authors)}${raw.alphabetical === false ? '*' : ''}.`;
 
-  let meta: string;
+  let detail: string;
   if (kind === 'paper') {
-    meta = requireField(raw.venue, 'venue', where);
+    detail = venueSentence(requireField(raw.venue, 'venue', where), venueNames);
     requireField(raw.year, 'year', where);
   } else {
-    meta = [raw.label || 'Preprint', raw.date ? formatDate(raw.date) : ''].filter(Boolean).join(' · ');
+    detail = `${[raw.label || 'Preprint', raw.date ? formatDate(raw.date) : ''].filter(Boolean).join(', ')}.`;
   }
 
   const link = raw.link
@@ -123,12 +155,12 @@ function buildEntry(raw: RawEntry, kind: 'manuscript' | 'paper', index: number):
   return {
     id: `${kind}-${index}`,
     titleHtml: renderTitle(title),
-    authors,
-    alphabetical: raw.alphabetical !== false,
-    meta,
+    authorsLine,
+    detail,
     award: raw.award || undefined,
     link,
-    searchText: [plainTitle(title), authors.join(' '), meta, raw.award || '', raw.year ?? '']
+    // The short venue ("STOC 2026") is searchable as well as the spelled-out sentence.
+    searchText: [plainTitle(title), authorsLine, raw.venue || '', detail, raw.award || '', raw.year ?? '']
       .join(' ')
       .toLowerCase(),
   };
@@ -136,12 +168,15 @@ function buildEntry(raw: RawEntry, kind: 'manuscript' | 'paper', index: number):
 
 /** Converts the hand-written TOML into what the Publications page renders. */
 export function buildPublicationsData(raw: RawPublicationsFile): PublicationsData {
-  const manuscripts = (raw.manuscripts || []).map((entry, i) => buildEntry(entry, 'manuscript', i));
+  const venueNames = raw.venue_names || {};
+  const manuscripts = (raw.manuscripts || []).map((entry, i) =>
+    buildEntry(entry, 'manuscript', i, venueNames)
+  );
 
   // Group papers by year (newest first) and keep the file order inside a year.
   const byYear = new Map<number, PublicationEntry[]>();
   (raw.papers || []).forEach((entry, i) => {
-    const built = buildEntry(entry, 'paper', i);
+    const built = buildEntry(entry, 'paper', i, venueNames);
     const year = entry.year as number;
     if (!byYear.has(year)) byYear.set(year, []);
     byYear.get(year)!.push(built);
@@ -155,7 +190,6 @@ export function buildPublicationsData(raw: RawPublicationsFile): PublicationsDat
   return {
     title: raw.title || 'Publications',
     note: raw.note || undefined,
-    me: raw.me || '',
     manuscriptsShown: typeof shown === 'number' && shown >= 0 ? shown : 3,
     manuscripts,
     years,

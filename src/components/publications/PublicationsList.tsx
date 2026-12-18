@@ -5,82 +5,58 @@ import { useMemo, useState } from 'react';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 import type { PublicationEntry, PublicationsData } from '@/types/publications';
 
-interface PublicationsTimelineProps {
+interface PublicationsListProps {
   data: PublicationsData;
   /** True when shown as a section of the one-page layout instead of its own page. */
   embedded?: boolean;
 }
 
-function EntryRow({ entry, me, muted }: { entry: PublicationEntry; me: string; muted: boolean }) {
+/** Title (a link when the paper has one, followed by a small badge), authors, venue, award. */
+function Entry({ entry }: { entry: PublicationEntry }) {
   return (
-    <li className="border-b border-neutral-100 py-3 first:pt-0 last:border-b-0 last:pb-0">
-      <h3
-        className="pub-title mb-1 text-[0.975rem] font-semibold leading-snug text-foreground"
-        dangerouslySetInnerHTML={{ __html: entry.titleHtml }}
-      />
-      <p className="mb-1 text-[0.855rem] leading-normal text-neutral-600">
-        {entry.authors.map((name, index) => (
-          <span key={`${name}-${index}`}>
-            {index > 0 && ', '}
-            {name === me ? <span className="font-semibold text-foreground">{name}</span> : name}
-          </span>
-        ))}
-        {!entry.alphabetical && <span title="Contributional order">*</span>}
-      </p>
-      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[0.78rem]">
-        <span className={muted ? 'font-medium text-neutral-500' : 'font-semibold text-neutral-700'}>
-          {entry.meta}
-        </span>
-        {entry.award && (
-          <span className="rounded-full border border-amber-700/20 bg-amber-600/10 px-2 py-px text-[0.72rem] font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400">
-            ★ {entry.award}
-          </span>
-        )}
-        {entry.link && (
-          <a
-            href={entry.link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-accent hover:underline"
-          >
+    <li className="mb-[0.95rem]">
+      {entry.link ? (
+        <a href={entry.link.href} target="_blank" rel="noopener noreferrer" className="group">
+          <span
+            className="pub-title font-bold text-accent group-hover:underline"
+            dangerouslySetInnerHTML={{ __html: entry.titleHtml }}
+          />{' '}
+          <span className="pub-badge ml-[0.3rem] inline-block rounded-[0.3rem] bg-[#fbbf24] px-[0.45em] py-[0.08em] align-[0.12em] text-[0.72em] font-bold leading-[1.35] text-[#1e293b]">
             {entry.link.label}
-          </a>
-        )}
-      </div>
+          </span>
+        </a>
+      ) : (
+        <span
+          className="pub-title font-bold text-foreground"
+          dangerouslySetInnerHTML={{ __html: entry.titleHtml }}
+        />
+      )}
+      <div className="pub-authors">{entry.authorsLine}</div>
+      <div className="pub-detail">{entry.detail}</div>
+      {entry.award && (
+        <div className="pub-award font-bold text-[#dc2626] dark:text-red-400">
+          {entry.award.endsWith('.') ? entry.award : `${entry.award}.`}
+        </div>
+      )}
     </li>
   );
 }
 
-function Group({
-  label,
-  compactLabel,
-  separated,
-  children,
-}: {
-  label: string;
-  compactLabel?: boolean;
-  separated?: boolean;
-  children: React.ReactNode;
-}) {
+function EntryList({ entries }: { entries: PublicationEntry[] }) {
   return (
-    <section
-      className={`grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[8rem_1fr] ${
-        separated ? 'border-t border-neutral-200 pt-7' : ''
-      }`}
-    >
-      <h2
-        className={`font-serif font-bold leading-tight text-neutral-400 ${
-          compactLabel ? 'pt-0.5 text-[1.15rem]' : 'text-[1.3rem]'
-        }`}
-      >
-        {label}
-      </h2>
-      <div>{children}</div>
-    </section>
+    <ul className="list-disc pl-[1.35rem] text-[15.9px] leading-[1.55] text-neutral-700 marker:text-neutral-500">
+      {entries.map((entry) => (
+        <Entry key={entry.id} entry={entry} />
+      ))}
+    </ul>
   );
 }
 
-export default function PublicationsTimeline({ data, embedded = false }: PublicationsTimelineProps) {
+function GroupHeading({ children }: { children: React.ReactNode }) {
+  return <h2 className="mb-[0.6rem] font-serif text-[1.2rem] font-bold text-primary">{children}</h2>;
+}
+
+export default function PublicationsList({ data, embedded = false }: PublicationsListProps) {
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
 
@@ -131,41 +107,35 @@ export default function PublicationsTimeline({ data, embedded = false }: Publica
       {nothingFound ? (
         <p className="py-8 text-sm text-neutral-500">No publications match &ldquo;{query.trim()}&rdquo;.</p>
       ) : (
-        <div className="space-y-8">
+        <>
           {visibleManuscripts.length > 0 && (
-            <Group label="Manuscripts" compactLabel>
-              <ul>
-                {visibleManuscripts.map((entry) => (
-                  <EntryRow key={entry.id} entry={entry} me={data.me} muted />
-                ))}
-              </ul>
+            <section>
+              <GroupHeading>Manuscripts</GroupHeading>
+              <EntryList entries={visibleManuscripts} />
               {canCollapse && (
                 <button
                   type="button"
                   onClick={() => setExpanded(!expanded)}
                   aria-expanded={expanded}
-                  className="mt-3 cursor-pointer text-[0.8rem] font-medium text-accent hover:underline"
+                  className="ml-[1.35rem] mt-[0.1rem] cursor-pointer text-sm font-medium text-accent hover:underline"
                 >
                   {expanded ? 'Show fewer ↑' : `Show all ${data.manuscripts.length} manuscripts ↓`}
                 </button>
               )}
-            </Group>
+            </section>
+          )}
+
+          {visibleManuscripts.length > 0 && years.length > 0 && (
+            <hr className="mb-[1.7rem] mt-[1.9rem] border-neutral-200" />
           )}
 
           {years.map((group, index) => (
-            <Group
-              key={group.year}
-              label={String(group.year)}
-              separated={index === 0 && visibleManuscripts.length > 0}
-            >
-              <ul>
-                {group.papers.map((entry) => (
-                  <EntryRow key={entry.id} entry={entry} me={data.me} muted={false} />
-                ))}
-              </ul>
-            </Group>
+            <section key={group.year} className={index === 0 ? undefined : 'mt-6'}>
+              <GroupHeading>{group.year}</GroupHeading>
+              <EntryList entries={group.papers} />
+            </section>
           ))}
-        </div>
+        </>
       )}
     </div>
   );

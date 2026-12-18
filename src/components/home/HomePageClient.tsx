@@ -3,7 +3,7 @@
 import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
 import News, { NewsItem } from '@/components/home/News';
-import PublicationsTimeline from '@/components/publications/PublicationsTimeline';
+import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
 import type { SiteConfig } from '@/lib/config';
@@ -87,7 +87,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                 }
               })}
               {page.type === 'publication' && (
-                <PublicationsTimeline data={page.data} embedded={true} />
+                <PublicationsList data={page.data} embedded={true} />
               )}
               {page.type === 'text' && (
                 <TextPage

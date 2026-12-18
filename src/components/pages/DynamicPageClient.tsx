@@ -1,6 +1,6 @@
 'use client';
 
-import PublicationsTimeline from '@/components/publications/PublicationsTimeline';
+import PublicationsList from '@/components/publications/PublicationsList';
 import TextPage from '@/components/pages/TextPage';
 import CardPage from '@/components/pages/CardPage';
 import type { PublicationsData } from '@/types/publications';
@@ -28,7 +28,7 @@ export default function DynamicPageClient({ dataByLocale, defaultLocale }: Dynam
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      {pageData.type === 'publication' && <PublicationsTimeline data={pageData.data} />}
+      {pageData.type === 'publication' && <PublicationsList data={pageData.data} />}
       {pageData.type === 'text' && (
         <TextPage config={pageData.config} content={pageData.content} />
       )}

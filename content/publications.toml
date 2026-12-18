@@ -5,9 +5,11 @@
 #  - Entries appear on the page in the same order as in this file.
 #  - Put titles in 'single quotes' so LaTeX such as $\ell_p$ works as-is.
 #  - authors: one string, names separated by commas, in the order to display.
+#    The page adds the "and" before the last name.
 #  - A paper whose authors are NOT in alphabetical order: add
 #        alphabetical = false
 #    and a * is shown after its author list.
+#  - link: the title becomes a link, followed by a small arXiv / OpenReview tag.
 #
 #  A manuscript got accepted?
 #    Move its block from the MANUSCRIPTS part to the top of the PUBLISHED part,
@@ -21,11 +23,24 @@ title = "Publications"
 # The line shown under the page heading.
 note = "Following conventions of math and theoretical computer science, authors are listed in alphabetical order (except * contributional order)."
 
-# Your name exactly as written in the author lists (shown in bold).
-me = "Honghao Lin"
-
 # Only the first N manuscripts are visible; the rest sit behind "Show all".
 manuscripts_shown = 3
+
+# Full names of venues. A paper with  venue = "STOC 2026"  is shown as
+#   "In the ACM Symposium on Theory of Computing (STOC 2026)."
+# A venue that is not listed here is shown as written, e.g. "In XYZ 2030."
+# To use your own wording, start the venue with "In " or "To appear in ".
+[venue_names]
+STOC = "ACM Symposium on Theory of Computing"
+FOCS = "IEEE Symposium on Foundations of Computer Science"
+SODA = "ACM-SIAM Symposium on Discrete Algorithms"
+PODS = "Symposium on Principles of Database Systems"
+ITCS = "Innovations in Theoretical Computer Science"
+RANDOM = "International Conference on Randomization and Computation"
+ICLR = "International Conference on Learning Representations"
+ICML = "International Conference on Machine Learning"
+NeurIPS = "Conference on Neural Information Processing Systems"
+COLT = "Conference on Learning Theory"
 
 
 # =============================== MANUSCRIPTS =================================
@@ -101,6 +116,7 @@ link = "https://arxiv.org/abs/2607.20393"
 # ================================ PUBLISHED ==================================
 # Required: title, authors, venue, year.  Optional: link, award.
 # Papers are grouped under their `year`, newest year first.
+# venue: write the short form, e.g. "STOC 2026" (see [venue_names] above).
 
 [[papers]]
 title = 'Pairwise-Independent Dithering for Single-Stage Hadamard Quantization'

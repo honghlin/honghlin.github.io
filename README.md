@@ -35,6 +35,13 @@ award = "Best Paper Award"                  # optional
 - Write titles in `'single quotes'` so LaTeX backslashes need no escaping.
 - Add `alphabetical = false` when the authors are in contribution order; the
   page then marks the author list with `*`.
+- Write the venue in its short form (`"STOC 2027"`). The page spells it out as
+  "In the ACM Symposium on Theory of Computing (STOC 2027)." using the
+  `[venue_names]` table at the top of the file; add a line there for a venue
+  that is not listed yet. A venue starting with "In " or "To appear in " is
+  shown exactly as written.
+- With a `link`, the title becomes the link and is followed by a small tag
+  (arXiv, OpenReview, ...).
 
 ### Manuscripts
 
