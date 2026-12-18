@@ -52,6 +52,12 @@ link = "https://arxiv.org/abs/2611.08699"
 # ---- everything below is hidden until "Show all" is clicked ----
 
 [[manuscripts]]
+title = 'TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability'
+authors = "Vincent Cohen-Addad, Dimitris Paparas, Ernest van Wijland, Max Springer, Julien Canitrot-Paradis, Honghao Lin, David Woodruff, Adarsh Kumarappan, Rajesh Jayaram, Rudrajit Das, Lalit Jain, Ola Svensson, Silvio Lattanzi, Mislav Balunovic, Theophane Weber, Vahab Mirrokni"
+alphabetical = false
+link = "https://arxiv.org/abs/2608.09538"
+
+[[manuscripts]]
 title = 'Beyond the $n/2$ Threshold: Quantum Query Complexity for Computing Hamming Weight and Symmetric Functions'
 authors = "Yuan Deng, Zihan Hao, Honghao Lin, Qipeng Liu, Vahab Mirrokni, Jianan Shao, David P. Woodruff"
 link = "https://arxiv.org/abs/2611.09809"
@@ -75,12 +81,6 @@ link = "https://arxiv.org/abs/2610.08735"
 title = 'Nearly Optimal Strong Coresets for $\ell_p$ Subspace Approximation'
 authors = "Honghao Lin, Vahab Mirrokni, David P. Woodruff"
 link = "https://arxiv.org/abs/2608.26047"
-
-[[manuscripts]]
-title = 'TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability'
-authors = "Vincent Cohen-Addad, Dimitris Paparas, Ernest van Wijland, Max Springer, Julien Canitrot-Paradis, Honghao Lin, David Woodruff, Adarsh Kumarappan, Rajesh Jayaram, Rudrajit Das, Lalit Jain, Ola Svensson, Silvio Lattanzi, Mislav Balunovic, Theophane Weber, Vahab Mirrokni"
-alphabetical = false
-link = "https://arxiv.org/abs/2608.09538"
 
 [[manuscripts]]
 title = 'A Near-Optimal Lower Bound for Prefix-Matrix Factorizations'
