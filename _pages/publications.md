@@ -9,11 +9,11 @@ author_profile: true
 
 
 Pairwise-Independent Dithering for Single-Stage Hadamard Quantization. \\
-Honghao Lin, Vahab Mirrokni, David P. Woodruff \\
+Honghao Lin, Vahab Mirrokni, and David P. Woodruff \\
 ICLR 2027
 
 When Is Learning a Planted ReLU Network Tractable? \\
-Honghao Lin, Vahab Mirrokni, Mahdi Soltanolkotabi, David P. Woodruff\\
+Honghao Lin, Vahab Mirrokni, Mahdi Soltanolkotabi, and David P. Woodruff\\
 ICLR 2027
 
 [Adversarial Robustness for Small Frequency Moments and a Weak Equivalence Theorem for Turnstile Streams.](http://arxiv.org/pdf/2607.06312) \\
