@@ -11,8 +11,8 @@
 #
 #  A manuscript got accepted?
 #    Move its block from the MANUSCRIPTS part to the top of the PUBLISHED part,
-#    rename [[manuscripts]] to [[papers]], and replace `label`/`date` with
-#    `venue` and `year`.
+#    rename [[manuscripts]] to [[papers]], add `venue` and `year`, and delete
+#    its `label` line if it has one.
 # =============================================================================
 
 type = "publication"
@@ -29,26 +29,24 @@ manuscripts_shown = 3
 
 
 # =============================== MANUSCRIPTS =================================
-# Optional fields: label (default "Preprint"), date ("YYYY-MM"), link.
+# Optional fields: label (default "Preprint"), link.
+# To show a date after the label, add:  date = "2026-09"
 
 [[manuscripts]]
 title = 'Stellar Colosseum: A Many-Agent Harness for Long-Horizon Research in Mathematics and Theoretical Computer Science'
 authors = "Honghao Lin, David P. Woodruff, Yuan Deng, Jieming Mao, Song Zuo, Vahab Mirrokni"
 alphabetical = false
 label = "Technical report"
-date = "2026-09"
 link = "https://arxiv.org/abs/2609.15983"
 
 [[manuscripts]]
 title = 'A Proof of the Most Informative Boolean Function Conjecture'
 authors = "Zijie Chen, Amin Gohari, Adel Javanmard, Honghao Lin, Vahab Mirrokni, Chandra Nair, David P. Woodruff"
-date = "2026-09"
 link = "https://arxiv.org/abs/2609.24931"
 
 [[manuscripts]]
 title = 'Adaptive Data Analysis and Adversarial Robustness on Insertion-Deletion Streams'
 authors = "Elena Gribelyuk, Honghao Lin, Xin Lyu, Mahbod Majid, David P. Woodruff, Huacheng Yu, Samson Zhou"
-date = "2026-11"
 link = "https://arxiv.org/abs/2611.08699"
 
 # ---- everything below is hidden until "Show all" is clicked ----
@@ -56,56 +54,47 @@ link = "https://arxiv.org/abs/2611.08699"
 [[manuscripts]]
 title = 'Beyond the $n/2$ Threshold: Quantum Query Complexity for Computing Hamming Weight and Symmetric Functions'
 authors = "Yuan Deng, Zihan Hao, Honghao Lin, Qipeng Liu, Vahab Mirrokni, Jianan Shao, David P. Woodruff"
-date = "2026-11"
 link = "https://arxiv.org/abs/2611.09809"
 
 [[manuscripts]]
 title = 'Near-Optimal Space and Time Cut Sparsification in Turnstile Streams'
 authors = "Honghao Lin, Vahab Mirrokni, David P. Woodruff"
-date = "2026-11"
 link = "https://arxiv.org/abs/2611.03604"
 
 [[manuscripts]]
 title = 'On the Accuracy of Approximate Leave-One-Out with Blockwise Nonsmooth Regularization in High-dimensions'
 authors = "Honghao Lin, Songbin Liu, Arian Maleki, Vahab Mirrokni, Chen Shang, David P. Woodruff, Hanbo Yang, Wenjin Zhang"
-date = "2026-10"
 link = "https://arxiv.org/abs/2610.27502"
 
 [[manuscripts]]
 title = 'Optimal and Efficient Online Inverse Optimization'
 authors = "Anupam Gupta, Guru Guruganesh, Honghao Lin, Vahab Mirrokni, Renato Paes Leme, David P. Woodruff"
-date = "2026-10"
 link = "https://arxiv.org/abs/2610.08735"
 
 [[manuscripts]]
 title = 'Nearly Optimal Strong Coresets for $\ell_p$ Subspace Approximation'
 authors = "Honghao Lin, Vahab Mirrokni, David P. Woodruff"
-date = "2026-08"
 link = "https://arxiv.org/abs/2608.26047"
 
 [[manuscripts]]
 title = 'TCS-BENCH: Benchmarking State-of-the-Art Generative AI Theoretical Computer Science Research Ability'
 authors = "Vincent Cohen-Addad, Dimitris Paparas, Ernest van Wijland, Max Springer, Julien Canitrot-Paradis, Honghao Lin, David Woodruff, Adarsh Kumarappan, Rajesh Jayaram, Rudrajit Das, Lalit Jain, Ola Svensson, Silvio Lattanzi, Mislav Balunovic, Theophane Weber, Vahab Mirrokni"
 alphabetical = false
-date = "2026-08"
 link = "https://arxiv.org/abs/2608.09538"
 
 [[manuscripts]]
 title = 'A Near-Optimal Lower Bound for Prefix-Matrix Factorizations'
 authors = "Honghao Lin, Vahab Mirrokni, David P. Woodruff"
-date = "2026-08"
 link = "https://arxiv.org/abs/2608.08238"
 
 [[manuscripts]]
 title = 'The Condition-Number Barrier in Sparse Least Squares'
 authors = "Honghao Lin, Vahab Mirrokni, David P. Woodruff"
-date = "2026-08"
 link = "https://arxiv.org/abs/2608.02588"
 
 [[manuscripts]]
 title = 'Near-Optimal Dimension Lower Bounds for Single-Vector Embeddings of Maximum Inner Product Similarity'
 authors = "Rajesh Jayaram, Honghao Lin, Vahab Mirrokni, David P. Woodruff"
-date = "2026-07"
 link = "https://arxiv.org/abs/2607.20393"
 
 

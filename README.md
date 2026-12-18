@@ -38,13 +38,14 @@ award = "Best Paper Award"                  # optional
 
 ### Manuscripts
 
-`[[manuscripts]]` blocks work the same way, with `label` (default "Preprint")
-and `date = "YYYY-MM"` instead of `venue` and `year`. Only the first
+`[[manuscripts]]` blocks work the same way but need no `venue` or `year`.
+They are labelled "Preprint" unless a `label` is given; adding
+`date = "YYYY-MM"` shows a date after the label. Only the first
 `manuscripts_shown` entries are visible until a visitor clicks "Show all".
 
 When a manuscript is accepted, move its block under the published papers,
-rename `[[manuscripts]]` to `[[papers]]`, and replace `label`/`date` with
-`venue` and `year`.
+rename `[[manuscripts]]` to `[[papers]]`, add `venue` and `year`, and delete
+its `label` line if it has one.
 
 ## If a push does not show up
 
